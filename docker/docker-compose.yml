@@ -13,7 +13,7 @@ services:
         required: false
     profiles:
       - cpu
-    image: ${RAGFLOW_IMAGE}
+    image: ragflow:latest
     ulimits:
       nofile:
         soft: 65535
@@ -25,8 +25,8 @@ services:
 
     command: []
     ports:
-      - ${SVR_WEB_HTTP_PORT}:80
-      - ${SVR_WEB_HTTPS_PORT}:443
+      #- ${SVR_WEB_HTTP_PORT}:80
+      #- ${SVR_WEB_HTTPS_PORT}:443
       - ${SVR_HTTP_PORT}:9380
       - ${ADMIN_SVR_HTTP_PORT}:9381
       # - 127.0.0.1:${SVR_MCP_PORT}:${RAGFLOW_MCP_PORT:-9382}
@@ -59,3 +59,18 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
+  ragflow-fe:
+    profiles:
+      - cpu
+    image: ragflow-fe:latest
+    pull_policy: never
+    ports:
+      - ${SVR_WEB_HTTP_PORT}:80
+    networks:
+      - ragflow
+    restart: unless-stopped
+    environment:
+      - API_UPSTREAM=ragflow-cpu
+      - ADMIN_UPSTREAM=ragflow-cpu
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
