@@ -23,7 +23,8 @@ ragflow:
 	@${docker} build ${dockerbuildflags} -f Dockerfile -t $(PREFIX)/ragflow:$(TAG) \
 		--build-arg RAGFLOW_VERSION=${RAGFLOW_VERSION} \
 		--build-arg NEED_MIRROR=1 \
-		--build-arg GITEE_TOKEN= \
+		--build-arg GITEE_TOKEN=5aacb1adc64fdf842dad6d861396be07 \
+		--build-arg GH_PROXY=https://gh-proxy.org/ \
 		.
 	@${docker} tag $(PREFIX)/ragflow:$(TAG) ragflow:latest
 	@echo "push image command: ${docker} push $(PREFIX)/ragflow:$(TAG)"
