@@ -77,9 +77,10 @@ def gh_proxy() -> str:
     proxy = (os.environ.get("GH_PROXY") or "").strip()
     if not proxy:
         return ""
-    if proxy.rstrip("/") != GH_PROXY_URL.rstrip("/"):
-        raise RuntimeError(f"GH_PROXY must be empty or {GH_PROXY_URL!r}")
-    return GH_PROXY_URL
+    # if proxy.rstrip("/") != GH_PROXY_URL.rstrip("/"):
+    #     raise RuntimeError(f"GH_PROXY must be empty or {GH_PROXY_URL!r}")
+    # return GH_PROXY_URL
+    return proxy
 
 
 def cl100k_url() -> str:

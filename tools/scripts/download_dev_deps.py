@@ -173,9 +173,10 @@ def gh_proxy() -> str:
     proxy = (os.environ.get("GH_PROXY") or "").strip()
     if not proxy:
         return ""
-    if proxy.rstrip("/") != GH_PROXY_URL.rstrip("/"):
-        raise RuntimeError(f"GH_PROXY must be empty or {GH_PROXY_URL!r}")
-    return GH_PROXY_URL
+    # if proxy.rstrip("/") != GH_PROXY_URL.rstrip("/"):
+    #     raise RuntimeError(f"GH_PROXY must be empty or {GH_PROXY_URL!r}")
+    # return GH_PROXY_URL
+    return proxy
 
 
 def go_module_version(module: str, repo_root: str) -> str:
@@ -1286,7 +1287,7 @@ def main():
     )
     args = parser.parse_args()
     if args.china_mirrors:
-        os.environ["GH_PROXY"] = "https://gh-proxy.com/"
+        os.environ["GH_PROXY"] = "https://gh-proxy.org/"
 
     goos, goarch = host_platform(args.target_os, args.target_arch)
     if not args.infinity_only:
