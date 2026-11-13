@@ -23,6 +23,7 @@ import {
 import { IRemoveMessageById } from '@/hooks/logic-hooks';
 import { cn } from '@/lib/utils';
 import { removeThinkSection } from '@/utils/chat';
+import { formatDate } from '@/utils/date';
 import {
   LucidePauseCircle,
   LucidePencil,
@@ -46,6 +47,7 @@ import { useRemoveMessage, useSendFeedback, useSpeech } from './hooks';
 
 interface IProps {
   messageId: string;
+  messageCreatedAt: number;
   content: string;
   showLikeButton: boolean;
   audioBinary?: string;
@@ -54,6 +56,7 @@ interface IProps {
 
 export const AssistantGroupButton = ({
   messageId,
+  messageCreatedAt,
   content,
   audioBinary,
   showLikeButton,
@@ -73,6 +76,9 @@ export const AssistantGroupButton = ({
   return (
     <>
       <div className="flex gap-1" role="toolbar">
+        <time dateTime={formatDate(messageCreatedAt*1000)}>
+          {formatDate(messageCreatedAt*1000)}
+        </time>
         <CopyToClipboard
           text={copyText}
           className="border-0"
@@ -137,6 +143,7 @@ export const AssistantGroupButton = ({
 
 interface UserGroupButtonProps extends Partial<IRemoveMessageById> {
   messageId: string;
+  messageCreatedAt: number;
   content: string;
   onEdit?: () => void;
   editButtonRef?: RefObject<HTMLButtonElement>;
@@ -148,6 +155,7 @@ interface UserGroupButtonProps extends Partial<IRemoveMessageById> {
 export const UserGroupButton = ({
   content,
   messageId,
+  messageCreatedAt,
   sendLoading,
   deleteDisabled = false,
   removeMessageById,
@@ -163,6 +171,9 @@ export const UserGroupButton = ({
 
   return (
     <div className="flex gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+      <time dateTime={formatDate(messageCreatedAt*1000)}>
+        {formatDate(messageCreatedAt*1000)}
+      </time>
       <CopyToClipboard
         text={content}
         className="border-0"

@@ -352,6 +352,7 @@ const MessageItem = ({
                         showLikeButton={showLikeButton}
                         audioBinary={item.audio_binary}
                         showLoudspeaker={showLoudspeaker}
+                        messageCreatedAt={item.created_at}
                       ></AssistantGroupButton>
                     )}
                     <TurnUsage
@@ -373,6 +374,7 @@ const MessageItem = ({
                       }
                       sendLoading={sendLoading}
                       deleteDisabled={deleteDisabled}
+                      messageCreatedAt={item.created_at}
                     ></UserGroupButton>
                   </div>
                 )}

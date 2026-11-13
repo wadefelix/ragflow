@@ -279,6 +279,7 @@ export interface ChatTurn {
 
 export interface Message extends ChatTurn {
   content: string;
+  created_at: number;
   role: MessageType;
   doc_ids?: string[];
   prompt?: string;
