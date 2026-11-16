@@ -65,6 +65,7 @@ function ConversationListRow<Item extends ConversationListItemData>({
         aria-current={selected ? 'page' : undefined}
         data-testid={`${testIdPrefix}-item`}
         data-session-id={item.id}
+        title={item.name}
       >
         {getDisplayName?.(item) ?? item.name}
       </button>
