@@ -133,6 +133,7 @@ type DocumentListOptions struct {
 	// directory is exactly this folder ("" = the source root). It is only set
 	// for folder navigation over a zero-copy source.
 	ParentPath     *string
+	ChunkNum       int64
 	AccessScope    *permission.QueryScope
 	CreateTimeFrom int64
 	CreateTimeTo   int64
@@ -162,6 +163,7 @@ func (dao *DocumentDAO) ListSourceDirectoryCounts(ctx context.Context, db *gorm.
 	}
 	return rows, nil
 }
+
 
 // ListByKBID list documents by knowledge base ID
 func (dao *DocumentDAO) ListByKBID(ctx context.Context, db *gorm.DB, kbID, keywords string, offset, limit int) ([]*entity.DocumentListItem, int64, error) {
@@ -437,6 +439,9 @@ func applyDocumentListFilters(query *gorm.DB, opts DocumentListOptions, qualifie
 	// silently widening it, which is the safe direction to fail in.
 	if len(opts.DocIDs) > 0 {
 		query = query.Where(column("id")+" IN ?", opts.DocIDs)
+	}
+	if opts.ChunkNum > 0 {
+		query = query.Where(column("chunk_num")+" = ?", opts.ChunkNum)
 	}
 	// Note: create_time_from / create_time_to are NOT applied at DB level.
 	// They are filtered post-query in the handler so total reflects the
