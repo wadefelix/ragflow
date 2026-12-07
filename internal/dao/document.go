@@ -128,6 +128,7 @@ type DocumentListOptions struct {
 	Name               string
 	DocIDs             []string
 	DocIDFilterApplied bool
+	ChunkNum           int64
 	AccessScope        *permission.QueryScope
 	CreateTimeFrom     int64
 	CreateTimeTo       int64
@@ -387,6 +388,9 @@ func applyDocumentListFilters(query *gorm.DB, opts DocumentListOptions, qualifie
 	// silently widening it, which is the safe direction to fail in.
 	if len(opts.DocIDs) > 0 {
 		query = query.Where(column("id")+" IN ?", opts.DocIDs)
+	}
+	if opts.ChunkNum > 0 {
+		query = query.Where(column("chunk_num")+" = ?", opts.ChunkNum)
 	}
 	// Note: create_time_from / create_time_to are NOT applied at DB level.
 	// They are filtered post-query in the handler so total reflects the
