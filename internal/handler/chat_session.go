@@ -89,7 +89,7 @@ func (h *ChatSessionHandler) ListChatSessions(c *gin.Context) {
 	// `sort` supersedes the older pair, so a request it can order is not rejected
 	// for the spelling of an `orderby` that will not be read.
 	sortTerms := sortTermsFromQuery(c)
-	orderby := "create_time"
+	orderby := "update_time"
 	if queryOrderby := c.Query("orderby"); queryOrderby != "" {
 		switch queryOrderby {
 		case "create_time", "update_time", "name":
